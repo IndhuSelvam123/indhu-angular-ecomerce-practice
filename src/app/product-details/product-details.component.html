@@ -1,0 +1,13 @@
+@if(product){
+    <div class="product-details">   
+      <img [src]="product.image" [alt]="product.name">
+      <h2> {{product.name}}</h2>
+      <p>Price: ₹{{product.price}}</p>
+      <p>Category: {{product.category}}</p>
+      <p>Description: {{product.description}}</p>
+      <button (click)="addToCart()"> Add to cart</button>   
+    </div>
+
+} @else {
+    <p class="no-products"> No products found!</p>
+  }

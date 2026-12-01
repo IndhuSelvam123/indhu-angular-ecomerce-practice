@@ -1,0 +1,24 @@
+<div class="order-history"> 
+    <button routerLink="/" class="backTo-shopping"> <- Back To Shopping</button>    
+    <h2> My Order History</h2>
+
+    @if (cartService.orders.length === 0) {
+        <p> No orders found.</p>
+    }
+
+    @for (order of cartService.orders; track $index) {
+        <div class="order-card"> 
+            <h3> Order: {{$index + 1}}</h3>
+            <p> date: {{order.orderDate | date:'medium'}}</p>
+
+            @for (item of order.items; track $index) {
+                <p> 
+                    {{item.name}} - Quantity: {{item.quantity}} - Subtotal: ₹{{item.price *item.quantity}}
+                </p>
+            }
+
+            <h4> Total Amount: ₹{{order.totalAmount}}</h4>
+
+        </div>
+    }
+</div>

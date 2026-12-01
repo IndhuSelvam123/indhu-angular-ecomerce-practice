@@ -1,0 +1,43 @@
+<h2> Welcome Back!</h2>
+<p>Please login to continue shopping </p>
+
+<div class="login-container">
+    <form (ngSubmit)="login()"> 
+        <div>
+            <label> Email Address</label>
+            <input type="email" name="email" #emailField="ngModel" placeholder="Enter your email" [(ngModel)]="email" required email>
+
+            @if (emailField.invalid && emailField.touched) {
+                <small class="error">
+                    @if (emailField.errors?.['required']) {
+                        Email is required.
+                    }
+                    @if (emailField.errors?.['email']) {
+                        Please enter a valid email address.
+                    }
+                </small>
+            }
+
+        </div>
+        <div>
+            <label> Password</label>
+            <input [type]="showPassword ? 'text' : 'password'" name="password" 
+            #passwordField="ngModel" [(ngModel)]="password" placeholder="Enter your password" required minlength="6">
+
+            @if (passwordField.invalid && passwordField.touched) {
+                <small class="error">
+                    @if (passwordField.errors?.['required']) {
+                        Password is required.
+                    }
+                    @if (passwordField.errors?.['minlength']) {
+                        Password must contain at least 6 characters.
+                    }
+                </small>
+            }
+
+            <button type="button" (click)="showPassword = ! showPassword">{{showPassword ? 'Hide' : 'show'}}</button>
+        </div>
+        <button type="submit">Login </button>
+        
+    </form>
+</div>

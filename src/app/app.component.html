@@ -1,0 +1,110 @@
+@if (!router.url.startsWith('/product') && !router.url.startsWith('/checkout') && !router.url.startsWith('/order-history') && !router.url.startsWith('/login')){
+  <div class="top-section"> 
+    <div class="header"> 
+      <h1> Idhazh Shopping store </h1>
+      <nav>
+        <a href="#"> Home </a>
+        <a href="#"> Products </a>
+        <a href="#"> About </a>
+        <a href="#"> Contact </a>
+        @if (authService.isLoggedIn){
+          <a (click)="authService.logout()"> Logout</a>
+        } @else {
+          <a routerLink="/login">Login</a>
+        }
+        
+        <a routerLink="/order-history"> Order History</a>
+        <a routerLink="/" class="cart-link"> 
+          <span class="cart-icon" title="Cart icon">🛒</span> Cart 
+          <span class="cart-count">{{cartService.totalItems}} </span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="categories"> 
+      <button [class.active]="selectedCategory === 'All'" (click)="filterProducts('All')"> All products</button>
+      <button [class.active]="selectedCategory === 'Footwear'" (click)="filterProducts('Footwear')"> Footwear</button>
+      <button [class.active]="selectedCategory === 'Accessories'" (click)="filterProducts('Accessories')"> Accessories</button>
+      <button [class.active]="selectedCategory === 'Electronics'" (click)="filterProducts('Electronics')"> Electronics</button>
+    </div>
+
+    <div class="search-box"> 
+      <input type="text" placeholder="Search Products....." [(ngModel)]="searchText">
+    </div>
+
+  </div>
+  <div class="shop-content"> 
+
+    <div class="products" id="products"> 
+      @for (product of filteredProducts; track product.id){
+        <div class="product-card"> 
+          <img [src]="product.image" [alt]="product.name">
+          <h3> {{product.name}}</h3>
+          <p> {{product.price}}</p>
+          <p> {{product.category}}</p>
+          <p> {{product.description}}</p>
+      
+          <div class="product-buttons"> 
+            <button (click)="addToCart(product.name, product.price)"> Add to cart</button>
+            <button [routerLink]="['/product', product.id]"> View Details</button>
+          </div>
+      
+        </div>
+      } @empty {
+        <p class="no-products"> No products found!</p>
+      }
+
+    </div>
+  
+    <div class="cart"> 
+      <h2> My Cart
+        ({{cartService.totalItems}}) </h2>
+        @if (cartService.cartItems.length > 0) {
+          @for (item of cartService.cartItems; track item.name) {
+            <div class="cart-item"> 
+              <h2> {{item.name}}</h2>
+              <p> price: ₹{{item.price}}</p>
+              <p> Quantity: {{item.quantity}}</p>
+
+              <div class="cart-actions"> 
+                <button (click)="decreaseQuantity(item.name)"> - </button>
+                <button (click)="increaseQuantity(item.name)"> + </button>
+                <button (click)="removeFromCart(item.name)"> Remove </button>
+              </div>
+              
+              <p> Subtotal: ₹{{item.price * item.quantity}}</p>
+            </div>
+          }
+
+          @if (cartService.cartItems.length === 0) {
+            <p> Your cart is empty!</p>
+          }
+
+          <h3> Total Amount: ₹{{cartService.totalAmount}}</h3>
+          <button class="clear-cart" (click)="cartService.clearCart()"> Clear Cart </button>
+          <button class="checkout" routerLink="/checkout"> Proceed to Checkout </button>
+        } @else {
+            <p class="empty-cart">
+            Your cart is empty! Startshopping.
+            </p>
+          <button class="continue-shopping" (click)="scrollToProducts()">Continue Shopping </button>
+        }
+    
+    </div>
+
+  </div>
+
+}
+
+<button (click)="testApi()"> Test API </button>
+
+@if (apiResponse)
+{
+  <h3> API Response </h3>
+  <pre> {{apiResponse | json}} </pre>
+}
+  
+
+
+
+<router-outlet></router-outlet> 

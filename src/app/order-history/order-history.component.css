@@ -1,0 +1,47 @@
+.backTo-shopping {
+    background-color: #1a3d8f;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.backTo-shopping:hover {
+    background-color: #142e6b;
+}
+
+.order-history {
+    max-width:  850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.order-history h2 {
+    color: #1a3d8f;
+    margin-bottom: 25px;
+}
+
+.order-card {
+    background-color: #f5f7fc;
+    border: 1px solid #dce3ea;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0 ,0.08);
+}
+
+.order-card p {
+    color: #444;
+    margin: 12px 0;
+}
+
+.order-card h4 {
+    background-color: #e8f0ff;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: right;
+    color: #1a3d8f;
+}

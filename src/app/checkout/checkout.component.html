@@ -1,0 +1,88 @@
+@if (orderPlaced) {
+    <div class="success-message">
+        <h2> Order Placed Successfully!</h2>
+        <p>Thank you for shopping with us.</p>
+    </div>
+    <button routerLink="/" class="continue-shopping"> Continue Shopping</button>
+}
+@if(!orderPlaced) {
+    <form #checkoutForm="ngForm"> 
+        <h2> Checkout</h2>
+        <h3>Please enter your delivery details. </h3>
+
+        <div class="checkout-form"> 
+            <label> Customer Name</label>
+            <input type="text" name="customerName" ngModel  #customerName="ngModel" placeholder="Enter your name" required minlength="3">
+            
+            @if (customerName.invalid && customerName.touched) {
+                <small class="error">
+                    @if (customerName.errors?.['required']) {
+                        Name is required.
+                    } 
+                    @if (customerName.errors?.['minlength']) {
+                        Name must contain at lease 3 charecters.
+                    }
+                </small>
+            }
+
+            <label> Phone Number</label>
+            <input type="tel" name="phone" ngModel #phone="ngModel" 
+            placeholder="Enter your phone number" required maxlength="10" pattern="[0-9]{10}">
+
+            @if (phone.invalid && phone.touched) {
+                <small class="error">
+                    @if (phone.errors?.['required']) {
+                        Phone number is required.
+                    }
+                    @if (phone.errors?.['pattern']) {
+                        Enter a valid 10-digit phone number.
+                    }
+                </small>
+            }
+
+            <label> Delivery Address</label>
+            <textarea name="address" ngModel #address="ngModel" placeholder="Enter your delivey address" required minlength="10">
+             </textarea>
+
+            @if (address.invalid && address.touched) {
+                <small class="error">
+                    @if (address.errors?.['required']) {
+                        Delivery address is required.
+                    }
+                    @if (address.errors?.['minlength']) {
+                        Address must contain at least 10 characters.
+                    }
+                </small>
+            }
+
+            <label> Email Address</label>
+            <input type="email" name="email" email ngModel #email="ngModel" placeholder="Enter your email address" required>
+
+            @if (email.invalid && email.touched) {
+                <small class="error">
+                    @if (email.errors?.['required']) {
+                        Email is required.
+                    }
+                    @if (email.errors?.['email']) {
+                        Please enter a valid email address.
+                    }
+                </small>
+            }
+
+            <div class="order-summary"> 
+                <h3> Order Summary</h3>
+                @for (item of cartService.cartItems; track item.name) {
+                    <div class="Summary-item"> 
+                        <p> {{item.name}}</p>
+                        <p> Price: ₹{{item.price}}</p>
+                        <p> Quantity: {{item.quantity}}</p>
+                        <p> Subtotal: ₹{{item.price * item.quantity}}</p>
+                    </div>
+                }
+                <h3 class="order-total"> Total Amount: ₹{{cartService.totalAmount}}</h3>
+            </div>
+
+            <button class="place-order-btn" type="submit" [disabled]="checkoutForm.invalid" (click)="placeOrder()"> Place Order</button>
+        </div>
+    </form>
+}
